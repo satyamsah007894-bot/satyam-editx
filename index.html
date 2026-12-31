@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5541d5">
+<meta name="description" content="SATYAM EDITX - AI Photo Prompts, AI Video Prompts, Birthday and VN Templates.">
+<title>SATYAM EDITX | Creative Editing World</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ color:#202044;
+ background:linear-gradient(135deg,#eef2ff,#e8eaff,#f8edff);
+}
+header{text-align:center;padding:32px 15px}
+.logo{font-size:35px;font-weight:900;color:#5541d5}
+header p{margin-top:8px;color:#666887}
+nav{
+ background:#17172b;padding:15px;
+ display:flex;justify-content:center;gap:25px;flex-wrap:wrap;
+}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:#a9caff}
+.hero{
+ max-width:1050px;margin:25px auto;padding:45px 20px;
+ text-align:center;border-radius:18px;
+ background:linear-gradient(120deg,#6047df,#168bdc);
+ color:white;
+}
+.hero h1{font-size:32px;margin-bottom:12px}
+.hero p{line-height:1.7}
+.search{max-width:700px;margin:25px auto;padding:0 15px}
+.search input{
+ width:100%;padding:15px;border:1px solid #ddd;
+ border-radius:12px;font-size:16px;outline:none;
+}
+.categories{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:10px;margin:20px 10px;
+}
+.categories button,.copy{
+ border:0;border-radius:9px;padding:11px 16px;
+ background:#6047df;color:white;font-weight:bold;
+ cursor:pointer;
+}
+.categories button.active{background:#17172b}
+.container{max-width:1050px;margin:auto;padding:10px 15px}
+.section-title{text-align:center;margin:30px 0 22px}
+.posts{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:20px;
+}
+.post{
+ background:white;border-radius:15px;overflow:hidden;
+ box-shadow:0 5px 20px #33333315;
+}
+.thumb{
+ height:175px;display:flex;align-items:center;
+ justify-content:center;font-size:55px;
+ background:linear-gradient(135deg,#d9d5ff,#bce7ff);
+}
+.post-content{padding:18px}
+.tag{font-size:12px;color:#6047df;font-weight:bold}
+.post h3{margin:12px 0}
+.post p{color:#666;line-height:1.6;margin-bottom:12px}
+.copy{background:#168bdc}
+.copy:hover{background:#5541d5}
+.empty{text-align:center;padding:30px;display:none}
+.about{
+ max-width:850px;margin:40px auto;padding:25px;
+ text-align:center;line-height:1.8;
+}
+footer{
+ text-align:center;padding:30px 15px;
+ margin-top:35px;background:#17172b;color:white;
+}
+@media(max-width:500px){
+ .logo{font-size:29px}
+ .hero h1{font-size:26px}
+ nav{gap:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">SATYAM EDITX</div>
+ <p>Your Creative World | Editing & Templates</p>
+</header>
+
+<nav>
+ <a href="#home">Home</a>
+ <a href="#templates">Templates</a>
+ <a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+ <h1>Welcome to SATYAM EDITX</h1>
+ <p>
+ AI Photo Prompts, AI Video Prompts, Birthday Designs
+ और VN Video Editing Templates की दुनिया।
+ </p>
+</section>
+
+<div class="search">
+ <input id="search" type="search"
+ placeholder="🔍 Search your favourite templates..."
+ oninput="filterPosts()">
+</div>
+
+<div class="categories">
+ <button class="active" onclick="setCategory('All',this)">All Posts</button>
+ <button onclick="setCategory('AI Photo',this)">AI Photo</button>
+ <button onclick="setCategory('AI Video',this)">AI Video</button>
+ <button onclick="setCategory('Birthday',this)">Birthday</button>
+ <button onclick="setCategory('VN Template',this)">VN Templates</button>
+</div>
+
+<main class="container" id="templates">
+ <h2 class="section-title">Latest Templates & Posts</h2>
+
+ <div class="posts" id="posts">
+
+  <article class="post" data-category="AI Photo">
+   <div class="thumb">🎨</div>
+   <div class="post-content">
+    <span class="tag">AI PHOTO PROMPT</span>
+    <h3>Cinematic AI Photo Prompt</h3>
+    <p>अपनी फोटो के लिए शानदार cinematic editing prompt।</p>
+    <button class="copy" onclick="copyPrompt(this)">Copy Prompt</button>
+    <p class="prompt" hidden>
+Transform the reference photo into a cinematic portrait.
+Preserve the person's identity, natural facial features,
+hairstyle and expression. Realistic lighting, detailed background,
+professional photography, high quality.
+    </p>
+   </div>
+  </article>
+
+  <article class="post" data-category="AI Video">
+   <div class="thumb">🎬</div>
+   <div class="post-content">
+    <span class="tag">AI VIDEO PROMPT</span>
+    <h3>Cinematic Walking Video</h3>
+    <p>AI video बनाने के लिए cinematic movement prompt।</p>
+    <button class="copy" onclick="copyPrompt(this)">Copy Prompt</button>
+    <p class="prompt" hidden>
+Create a cinematic walking video from the reference image.
+Keep the person's identity and outfit consistent.
+Use smooth camera movement, natural motion,
+cinematic lighting and professional video quality.
+    </p>
+   </div>
+  </article>
+
+  <article class="post" data-category="Birthday">
+   <div class="thumb">🎂</div>
+   <div class="post-content">
+    <span class="tag">BIRTHDAY TEMPLATE</span>
+    <h3>Birthday Poster Design</h3>
+    <p>Stylish birthday poster के लिए creative prompt।</p>
+    <button class="copy" onclick="copyPrompt(this)">Copy Prompt</button>
+    <p class="prompt" hidden>
+Create a stylish birthday celebration poster with elegant
+decorations, beautiful lighting, vibrant colors and a premium
+modern design. Preserve the provided person's identity.
+    </p>
+   </div>
+  </article>
+
+  <article class="post" data-category="VN Template">
+   <div class="thumb">🎥</div>
+   <div class="post-content">
+    <span class="tag">VN VIDEO TEMPLATE</span>
+    <h3>Attitude Reel Editing Template</h3>
+    <p>VN app के लिए attitude video editing template।</p>
+    <button class="copy" onclick="copyPrompt(this)">Copy Details</button>
+    <p class="prompt" hidden>
+VN Template: Attitude Reel.
+Template Link: [यहाँ असली VN Template Link जोड़ा जाएगा]
+    </p>
+   </div>
+  </article>
+
+ </div>
+
+ <p class="empty" id="empty">कोई पोस्ट नहीं मिला।</p>
+</main>
+
+<section class="about" id="about">
+ <h2>About SATYAM EDITX</h2>
+ <p>
+ SATYAM EDITX एक creative editing blog है।
+ यहाँ AI Photo Prompts, AI Video Prompts,
+ Birthday Designs और VN Video Templates मिलेंगे।
+ </p>
+</section>
+
+<footer>
+ <strong>SATYAM EDITX</strong>
+ <p style="margin:10px">Made with ❤️ by Satyam</p>
+ <small>© 2026 SATYAM EDITX</small>
+</footer>
+
+<script>
+let selectedCategory="All";
+
+function setCategory(category,button){
+ selectedCategory=category;
+ document.querySelectorAll(".categories button")
+ .forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ filterPosts();
+}
+
+function filterPosts(){
+ const query=document.getElementById("search")
+ .value.toLowerCase();
+
+ let visible=0;
+
+ document.querySelectorAll(".post").forEach(post=>{
+  const matchCategory=
+   selectedCategory==="All" ||
+   post.dataset.category===selectedCategory;
+
+  const matchSearch=
+   post.innerText.toLowerCase().includes(query);
+
+  const show=matchCategory && matchSearch;
+
+  post.style.display=show?"block":"none";
+  if(show)visible++;
+ });
+
+ document.getElementById("empty").style.display=
+  visible?"none":"block";
+}
+
+async function copyPrompt(button){
+ const prompt=button.parentElement
+ .querySelector(".prompt").innerText.trim();
+
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(prompt);
+  }else{
+   const area=document.createElement("textarea");
+   area.value=prompt;
+   document.body.appendChild(area);
+   area.select();
+   document.execCommand("copy");
+   area.remove();
+  }
+
+  const oldText=button.innerText;
+  button.innerText="Copied!";
+  setTimeout(()=>button.innerText=oldText,1600);
+
+ }catch(error){
+  button.innerText="Copy Failed";
+ }
+}
+</script>
+
+</body>
+</html>

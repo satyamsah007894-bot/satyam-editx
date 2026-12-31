@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -16,13 +15,8 @@ nav{background:#17132e;text-align:center;padding:14px}
 nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
 .container{max-width:850px;margin:25px auto;padding:0 15px}
 .article{background:white;border-radius:16px;padding:22px;box-shadow:0 5px 20px #28204b15}
-.preview{height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;border-radius:13px;margin-bottom:22px}
-.preview span{font-size:85px}
-.preview b{font-size:23px;letter-spacing:2px;margin-top:10px}
-.photo{background:linear-gradient(135deg,#17172e,#6047df,#e39bce)}
-.video{background:linear-gradient(135deg,#081c3b,#147ac4,#7a55d9)}
-.birthday{background:linear-gradient(135deg,#76225e,#e35c9a,#f3b85e)}
-.vn{background:linear-gradient(135deg,#092c37,#087c83,#40c5a2)}
+.preview{height:350px;overflow:hidden;border-radius:13px;margin-bottom:22px;background:#211744}
+.preview img{width:100%;height:100%;object-fit:cover;display:block}
 .tag{color:#6047df;font-size:12px;font-weight:bold}
 h1{font-size:29px;margin:12px 0}
 .meta{color:#888;font-size:13px;margin-bottom:22px}
@@ -35,13 +29,13 @@ button,.back,.template-link{display:inline-block;border:0;border-radius:9px;padd
 .related a{color:#6047df}
 .notice{margin-top:18px;color:#777;font-size:13px;line-height:1.6}
 footer{text-align:center;background:#17132e;color:white;padding:25px;margin-top:35px}
-@media(max-width:500px){h1{font-size:24px}.preview{height:220px}}
+@media(max-width:500px){h1{font-size:24px}.preview{height:230px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">SATYAM EDITX</div>
+<div class="logo">👑 SATYAM EDITX</div>
 <p>Your Creative World</p>
 </header>
 
@@ -53,12 +47,15 @@ footer{text-align:center;background:#17132e;color:white;padding:25px;margin-top:
 
 <main class="container">
 <article class="article">
-<div class="preview photo" id="preview">
-<span>🎨</span><b>AI PHOTO MAGIC</b>
+
+<div class="preview">
+<img id="postImage" src="ai-photo.jpg" alt="Template Preview">
 </div>
+
 <span class="tag" id="category">AI PHOTO PROMPT</span>
 <h1 id="title">Cinematic AI Photo Prompt</h1>
 <div class="meta">By Satyam | SATYAM EDITX</div>
+
 <p class="description" id="description"></p>
 
 <h3>✨ Template Prompt</h3>
@@ -76,6 +73,7 @@ footer{text-align:center;background:#17132e;color:white;padding:25px;margin-top:
 <h3>Explore More Templates</h3>
 <p><a href="index.html#templates">← सभी Templates देखें</a></p>
 </div>
+
 </article>
 </main>
 
@@ -90,28 +88,28 @@ const data={
 "ai-photo":{
 title:"Cinematic AI Photo Prompt",
 category:"AI PHOTO PROMPT",
-icon:"🎨",label:"AI PHOTO MAGIC",style:"photo",
+image:"ai-photo.jpg",
 description:"अपनी reference photo के लिए cinematic और professional portrait prompt. इस prompt में natural identity को बनाए रखने पर ध्यान दिया गया है।",
 prompt:"Transform the reference photo into a cinematic portrait. Preserve the person's identity, natural facial features, hairstyle and expression. Use realistic lighting, detailed background, natural skin texture and professional photography."
 },
 "ai-video":{
 title:"Cinematic Walking Video",
 category:"AI VIDEO PROMPT",
-icon:"🎬",label:"CINEMATIC MOTION",style:"video",
+image:"ai-video.jpg",
 description:"अपनी reference image से cinematic walking video बनाने के लिए यह prompt इस्तेमाल करें।",
 prompt:"Create a cinematic walking video from the reference image. Keep the person's identity and outfit consistent. Use smooth camera movement, natural motion, cinematic lighting and professional video quality."
 },
 "birthday":{
 title:"Birthday Poster Design",
 category:"BIRTHDAY TEMPLATE",
-icon:"🎂",label:"BIRTHDAY SPECIAL",style:"birthday",
+image:"birthday.jpg",
 description:"एक शानदार birthday celebration poster के लिए creative prompt.",
 prompt:"Create a stylish birthday celebration poster with elegant decorations, beautiful lighting, vibrant colors, birthday balloons and a premium modern design. Keep the layout clean and attractive."
 },
 "vn-template":{
 title:"Attitude Reel Editing Template",
 category:"VN VIDEO TEMPLATE",
-icon:"🎥",label:"VN EDITING ZONE",style:"vn",
+image:"vn-template.jpg",
 description:"VN app के लिए attitude reel editing template की जानकारी।",
 prompt:"VN Template: Attitude Reel Editing. Template Link: अभी उपलब्ध नहीं है। असली VN template link मिलने पर यहाँ जोड़ा जाएगा।"
 }
@@ -119,24 +117,36 @@ prompt:"VN Template: Attitude Reel Editing. Template Link: अभी उपल�
 
 const id=new URLSearchParams(location.search).get("id")||"ai-photo";
 const item=data[id]||data["ai-photo"];
+
 document.title=item.title+" | SATYAM EDITX";
 document.getElementById("title").textContent=item.title;
 document.getElementById("category").textContent=item.category;
 document.getElementById("description").textContent=item.description;
 document.getElementById("prompt").textContent=item.prompt;
-document.getElementById("preview").className="preview "+item.style;
-document.getElementById("preview").innerHTML="<span>"+item.icon+"</span><b>"+item.label+"</b>";
-if(id==="vn-template")document.getElementById("vnArea").hidden=false;
+document.getElementById("postImage").src=item.image;
+document.getElementById("postImage").alt=item.title;
+
+if(id==="vn-template"){
+document.getElementById("vnArea").hidden=false;
+}
 
 async function copyPrompt(){
 const text=item.prompt;
 try{
-if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);
-else{
-const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();
+if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(text);
+}else{
+const a=document.createElement("textarea");
+a.value=text;
+document.body.appendChild(a);
+a.select();
+document.execCommand("copy");
+a.remove();
 }
 alert("Copied successfully!");
-}catch(e){alert("Copy नहीं हो पाया।");}
+}catch(e){
+alert("Copy नहीं हो पाया।");
+}
 }
 </script>
 </body>

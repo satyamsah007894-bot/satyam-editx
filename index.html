@@ -3,89 +3,58 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#5541d5">
-<meta name="description" content="SATYAM EDITX - AI Photo, AI Video, Birthday and VN Templates">
-<title>SATYAM EDITX | Creative Editing World</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17132e">
+<title>SATYAM EDITX - Creative Editing World</title>
+<meta name="description" content="AI Photo Prompts, AI Video Prompts, Birthday and VN Editing Templates.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;color:#202044;
-background:linear-gradient(135deg,#eef2ff,#e8eaff,#f8edff);
-}
-header{text-align:center;padding:32px 15px}
-.logo{font-size:35px;font-weight:900;color:#5541d5}
-header p{margin-top:8px;color:#666887}
-nav{
-background:#17172b;padding:15px;
-display:flex;justify-content:center;gap:25px;flex-wrap:wrap;
-}
-nav a{color:white;text-decoration:none;font-weight:bold}
-nav a:hover{color:#a9caff}
-.hero{
-max-width:1050px;margin:25px auto;padding:45px 20px;
-text-align:center;border-radius:18px;
-background:linear-gradient(120deg,#6047df,#168bdc);
-color:white;
-}
-.hero h1{font-size:32px;margin-bottom:12px}
+body{font-family:Arial,sans-serif;background:#f3f0ff;color:#22213b}
+header{text-align:center;padding:28px 12px;background:linear-gradient(120deg,#17132e,#4930a0,#1769b6);color:white}
+.logo{font-size:34px;font-weight:900;letter-spacing:2px}
+header p{margin-top:8px;color:#ddd5ff}
+nav{background:#17132e;padding:15px;text-align:center;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;margin:0 13px;font-weight:bold;font-size:14px}
+nav a:hover{color:#bba8ff}
+.hero{max-width:1100px;margin:25px auto;padding:48px 20px;border-radius:18px;text-align:center;color:white;background:linear-gradient(120deg,#4221a3,#176fc5)}
+.hero h1{font-size:34px;margin-bottom:13px}
 .hero p{line-height:1.7}
+.hero strong{color:#ffe77a}
 .search{max-width:700px;margin:25px auto;padding:0 15px}
-.search input{
-width:100%;padding:15px;border:1px solid #ddd;
-border-radius:12px;font-size:16px;outline:none;
-}
-.categories{
-display:flex;justify-content:center;flex-wrap:wrap;
-gap:10px;margin:20px 10px;
-}
-.categories button,.copy,.read{
-border:0;border-radius:9px;padding:11px 16px;
-background:#6047df;color:white;font-weight:bold;
-cursor:pointer;text-decoration:none;display:inline-block;
-}
-.categories button.active{background:#17172b}
-.container{max-width:1050px;margin:auto;padding:10px 15px}
-.section-title{text-align:center;margin:30px 0 22px}
-.posts{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-}
-.post{
-background:white;border-radius:15px;overflow:hidden;
-box-shadow:0 5px 20px #33333315;
-}
-.thumb{
-height:175px;display:flex;align-items:center;
-justify-content:center;font-size:55px;
-background:linear-gradient(135deg,#d9d5ff,#bce7ff);
-}
-.post-content{padding:18px}
-.tag{font-size:12px;color:#6047df;font-weight:bold}
-.post h3{margin:12px 0}
-.post p{color:#666;line-height:1.6;margin-bottom:12px}
-.read{background:#6047df;margin:5px 5px 8px 0}
-.copy{background:#168bdc;margin:5px 0 8px}
-.read:hover,.copy:hover{background:#17172b}
-.empty{text-align:center;padding:30px;display:none}
-.about{
-max-width:850px;margin:40px auto;padding:25px;
-text-align:center;line-height:1.8;
-}
-footer{
-text-align:center;padding:30px 15px;
-margin-top:35px;background:#17172b;color:white;
-}
-@media(max-width:500px){
-.logo{font-size:29px}
-.hero h1{font-size:26px}
-nav{gap:16px}
-}
+.search input{width:100%;padding:16px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.categories{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:10px}
+.categories button{border:0;border-radius:30px;padding:11px 17px;background:white;color:#4930a0;font-weight:bold;cursor:pointer}
+.categories button.active,.categories button:hover{background:#4930a0;color:white}
+.container{max-width:1100px;margin:auto;padding:15px}
+.heading{text-align:center;margin:28px 0}
+.heading h2{font-size:26px;color:#30205f}
+.heading p{color:#777;margin-top:8px}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px}
+.post{background:white;border-radius:16px;overflow:hidden;box-shadow:0 5px 20px #28204b15;transition:.2s}
+.post:hover{transform:translateY(-4px)}
+.preview{height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;text-align:center;position:relative;overflow:hidden}
+.preview .symbol{font-size:65px;filter:drop-shadow(0 5px 8px #0005)}
+.preview b{font-size:20px;letter-spacing:2px;margin-top:8px;text-shadow:0 2px 8px #0008}
+.photo{background:linear-gradient(135deg,#17172e,#6047df,#e39bce)}
+.video{background:linear-gradient(135deg,#081c3b,#147ac4,#7a55d9)}
+.birthday{background:linear-gradient(135deg,#76225e,#e35c9a,#f3b85e)}
+.vn{background:linear-gradient(135deg,#092c37,#087c83,#40c5a2)}
+.content{padding:18px}
+.tag{font-size:11px;font-weight:bold;color:#6946d6;letter-spacing:1px}
+.content h3{font-size:19px;margin:11px 0}
+.content p{font-size:14px;color:#777;line-height:1.6;margin-bottom:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions a,.actions button{border:0;border-radius:8px;padding:11px 13px;text-decoration:none;font-weight:bold;font-size:13px;cursor:pointer}
+.read{background:#5635bd;color:white}
+.copy{background:#168bdc;color:white}
+.empty{text-align:center;padding:25px;display:none}
+.about{background:white;border-radius:15px;padding:30px;text-align:center;line-height:1.8;margin:35px auto;max-width:850px}
+footer{background:#17132e;color:white;text-align:center;padding:30px 15px;margin-top:40px}
+footer p{margin:9px}
+footer a{color:#c7baff}
+@media(max-width:500px){.logo{font-size:28px}.hero h1{font-size:27px}nav a{margin:0 7px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -100,17 +69,13 @@ nav{gap:16px}
 </nav>
 
 <section class="hero" id="home">
-<h1>Welcome to SATYAM EDITX</h1>
-<p>
-AI Photo Prompts, AI Video Prompts, Birthday Designs
-और VN Video Editing Templates की दुनिया।
-</p>
+<h1>Welcome to <strong>SATYAM EDITX</strong></h1>
+<p>AI Photo Prompts • AI Video Prompts • Birthday Designs • VN Templates</p>
+<p style="margin-top:12px">आपकी Creativity, हमारा Editing World!</p>
 </section>
 
 <div class="search">
-<input id="search" type="search"
-placeholder="🔍 Search your favourite templates..."
-oninput="filterPosts()">
+<input type="search" id="search" placeholder="🔍 Search your favourite templates..." oninput="filterPosts()">
 </div>
 
 <div class="categories">
@@ -122,51 +87,74 @@ oninput="filterPosts()">
 </div>
 
 <main class="container" id="templates">
-<h2 class="section-title">Latest Templates & Posts</h2>
+<div class="heading">
+<h2>Latest Templates & Posts</h2>
+<p>Explore our latest creative editing collection</p>
+</div>
 
 <div class="posts">
 
 <article class="post" data-category="AI Photo">
-<div class="thumb">🎨</div>
-<div class="post-content">
+<div class="preview photo">
+<span class="symbol">🎨</span>
+<b>AI PHOTO MAGIC</b>
+</div>
+<div class="content">
 <span class="tag">AI PHOTO PROMPT</span>
 <h3>Cinematic AI Photo Prompt</h3>
-<p>अपनी फोटो के लिए शानदार cinematic editing prompt।</p>
+<p>अपनी फोटो को cinematic और creative look देने के लिए शानदार AI prompt.</p>
+<div class="actions">
 <a class="read" href="post.html?id=ai-photo">Read More →</a>
-<button class="copy" onclick="copyText(this,'Transform the reference photo into a cinematic portrait. Preserve the person identity, natural facial features, hairstyle and expression. Use realistic lighting and professional photography.')">Copy Prompt</button>
+<button class="copy" onclick="copyText(this,'Transform the reference photo into a cinematic portrait. Preserve identity, natural facial features, hairstyle and expression. Use realistic lighting and professional photography.')">Copy Prompt</button>
+</div>
 </div>
 </article>
 
 <article class="post" data-category="AI Video">
-<div class="thumb">🎬</div>
-<div class="post-content">
+<div class="preview video">
+<span class="symbol">🎬</span>
+<b>CINEMATIC MOTION</b>
+</div>
+<div class="content">
 <span class="tag">AI VIDEO PROMPT</span>
 <h3>Cinematic Walking Video</h3>
-<p>AI video बनाने के लिए cinematic movement prompt।</p>
+<p>अपनी reference photo से cinematic walking video बनाने का prompt.</p>
+<div class="actions">
 <a class="read" href="post.html?id=ai-video">Read More →</a>
-<button class="copy" onclick="copyText(this,'Create a cinematic walking video from the reference image. Keep the persons identity and outfit consistent. Use smooth camera movement, natural motion and cinematic lighting.')">Copy Prompt</button>
+<button class="copy" onclick="copyText(this,'Create a cinematic walking video from the reference image. Keep identity and outfit consistent. Use smooth camera movement, natural motion and cinematic lighting.')">Copy Prompt</button>
+</div>
 </div>
 </article>
 
 <article class="post" data-category="Birthday">
-<div class="thumb">🎂</div>
-<div class="post-content">
+<div class="preview birthday">
+<span class="symbol">🎂</span>
+<b>BIRTHDAY SPECIAL</b>
+</div>
+<div class="content">
 <span class="tag">BIRTHDAY TEMPLATE</span>
 <h3>Birthday Poster Design</h3>
-<p>Stylish birthday poster के लिए creative prompt।</p>
+<p>Stylish birthday poster और celebration design के लिए creative prompt.</p>
+<div class="actions">
 <a class="read" href="post.html?id=birthday">Read More →</a>
-<button class="copy" onclick="copyText(this,'Create a stylish birthday celebration poster with elegant decorations, beautiful lighting, vibrant colors and a premium modern design. Preserve the provided persons identity.')">Copy Prompt</button>
+<button class="copy" onclick="copyText(this,'Create a stylish birthday celebration poster with elegant decorations, beautiful lighting, vibrant colors and a premium modern design.')">Copy Prompt</button>
+</div>
 </div>
 </article>
 
 <article class="post" data-category="VN Template">
-<div class="thumb">🎥</div>
-<div class="post-content">
+<div class="preview vn">
+<span class="symbol">🎥</span>
+<b>VN EDITING ZONE</b>
+</div>
+<div class="content">
 <span class="tag">VN VIDEO TEMPLATE</span>
-<h3>Attitude Reel Editing Template</h3>
-<p>VN app के लिए attitude video editing template।</p>
+<h3>Attitude Reel Template</h3>
+<p>VN app के लिए stylish attitude reel editing template.</p>
+<div class="actions">
 <a class="read" href="post.html?id=vn-template">Read More →</a>
-<button class="copy" onclick="copyText(this,'VN Template: Attitude Reel. Template Link: [यहाँ असली VN Template Link जोड़ा जाएगा]')">Copy Details</button>
+<button class="copy" onclick="copyText(this,'VN Attitude Reel Template. Official template link will be added here.')">Copy Details</button>
+</div>
 </div>
 </article>
 
@@ -176,67 +164,43 @@ oninput="filterPosts()">
 
 <section class="about" id="about">
 <h2>About SATYAM EDITX</h2>
-<p>
-SATYAM EDITX एक creative editing blog है।
-यहाँ AI Photo Prompts, AI Video Prompts,
-Birthday Designs और VN Video Templates मिलेंगे।
-</p>
+<p>SATYAM EDITX एक creative editing blog है। यहाँ AI Photo Prompts, AI Video Prompts, Birthday Designs और VN Video Editing Templates मिलेंगे।</p>
 </section>
 
 <footer>
 <strong>SATYAM EDITX</strong>
-<p style="margin:10px">Made with ❤️ by Satyam</p>
+<p>Your Creative World</p>
+<p>Made with ❤️ by Satyam</p>
 <small>© 2026 SATYAM EDITX</small>
 </footer>
 
 <script>
 let selectedCategory="All";
-
 function setCategory(category,button){
 selectedCategory=category;
-document.querySelectorAll(".categories button")
-.forEach(b=>b.classList.remove("active"));
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
 button.classList.add("active");
 filterPosts();
 }
-
 function filterPosts(){
-const query=document.getElementById("search").value.toLowerCase();
-let visible=0;
-
+let q=document.getElementById("search").value.toLowerCase(),count=0;
 document.querySelectorAll(".post").forEach(post=>{
-const matchCategory=selectedCategory==="All"||
-post.dataset.category===selectedCategory;
-const matchSearch=post.innerText.toLowerCase().includes(query);
-const show=matchCategory&&matchSearch;
+let show=(selectedCategory==="All"||post.dataset.category===selectedCategory)&&post.innerText.toLowerCase().includes(q);
 post.style.display=show?"block":"none";
-if(show)visible++;
+if(show)count++;
 });
-
-document.getElementById("empty").style.display=
-visible?"none":"block";
+document.getElementById("empty").style.display=count?"none":"block";
 }
-
 async function copyText(button,text){
 try{
-if(navigator.clipboard&&window.isSecureContext){
-await navigator.clipboard.writeText(text);
-}else{
-const area=document.createElement("textarea");
-area.value=text;
-document.body.appendChild(area);
-area.select();
-document.execCommand("copy");
-area.remove();
+if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);
+else{
+let a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();
 }
-const old=button.innerText;
-button.innerText="Copied!";
-setTimeout(()=>button.innerText=old,1600);
-}catch(e){
-button.innerText="Copy Failed";
-}
+let old=button.innerText;button.innerText="Copied!";
+setTimeout(()=>button.innerText=old,1500);
+}catch(e){button.innerText="Copy Failed";}
 }
 </script>
-
 </body>
 </html>

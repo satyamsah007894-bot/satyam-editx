@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5541d5">
+<title>Template Post | SATYAM EDITX</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;color:#202044;
+ background:linear-gradient(135deg,#eef2ff,#e8eaff,#f8edff);
+}
+header{text-align:center;padding:25px 12px}
+.logo{font-size:32px;font-weight:900;color:#5541d5}
+header p{color:#666887}
+nav{
+ background:#17172b;padding:14px;text-align:center;
+}
+nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
+.container{max-width:850px;margin:25px auto;padding:0 15px}
+.article{
+ background:white;border-radius:17px;padding:22px;
+ box-shadow:0 5px 20px #33333312;
+}
+.preview{
+ min-height:220px;border-radius:13px;
+ background:linear-gradient(135deg,#d9d5ff,#bce7ff);
+ display:flex;align-items:center;justify-content:center;
+ font-size:75px;margin-bottom:20px;
+}
+.category{color:#6047df;font-size:13px;font-weight:bold}
+h1{font-size:27px;margin:12px 0}
+.meta{color:#888;font-size:13px;margin-bottom:20px}
+.description{line-height:1.8;color:#555}
+.prompt-box{
+ background:#f3f2ff;border-radius:12px;
+ padding:18px;margin:20px 0;line-height:1.7;
+ white-space:pre-wrap;
+}
+button,.back{
+ display:inline-block;border:0;border-radius:9px;
+ padding:13px 19px;background:#6047df;
+ color:white;font-weight:bold;cursor:pointer;
+ text-decoration:none;
+}
+button:hover,.back:hover{background:#168bdc}
+.related{margin-top:25px}
+.related a{color:#5541d5;text-decoration:none}
+footer{
+ text-align:center;padding:25px;margin-top:35px;
+ background:#17172b;color:white;
+}
+@media(max-width:500px){
+ .article{padding:16px}
+ h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SATYAM EDITX</div>
+ <p>Your Creative World</p>
+</header>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="index.html#templates">Templates</a>
+ <a href="index.html#about">About</a>
+</nav>
+
+<main class="container">
+ <article class="article">
+
+  <div class="preview" id="preview">🎨</div>
+
+  <span class="category" id="category">AI PHOTO PROMPT</span>
+
+  <h1 id="title">Cinematic AI Photo Prompt</h1>
+
+  <div class="meta">
+   By Satyam | SATYAM EDITX
+  </div>
+
+  <p class="description" id="description">
+   अपनी फोटो के लिए शानदार cinematic editing prompt।
+   नीचे दिए गए Prompt को कॉपी करके इस्तेमाल करें।
+  </p>
+
+  <h3>✨ Prompt</h3>
+
+  <div class="prompt-box" id="prompt">
+Transform the reference photo into a cinematic portrait.
+Preserve the person's identity, natural facial features,
+hairstyle and expression. Use realistic lighting,
+detailed background and professional photography.
+  </div>
+
+  <button onclick="copyPrompt()">📋 Copy Prompt</button>
+
+  <div class="related">
+   <h3>More Templates</h3>
+   <p><a href="index.html">← सभी Templates देखें</a></p>
+  </div>
+
+ </article>
+</main>
+
+<footer>
+ <strong>SATYAM EDITX</strong>
+ <p>Made with ❤️ by Satyam</p>
+ <small>© 2026 SATYAM EDITX</small>
+</footer>
+
+<script>
+const templates={
+ "ai-photo":{
+  title:"Cinematic AI Photo Prompt",
+  category:"AI PHOTO PROMPT",
+  icon:"🎨",
+  description:"अपनी फोटो के लिए शानदार cinematic editing prompt।",
+  prompt:"Transform the reference photo into a cinematic portrait. Preserve the person's identity, natural facial features, hairstyle and expression. Use realistic lighting, detailed background and professional photography."
+ },
+ "ai-video":{
+  title:"Cinematic Walking Video",
+  category:"AI VIDEO PROMPT",
+  icon:"🎬",
+  description:"AI video बनाने के लिए cinematic movement prompt।",
+  prompt:"Create a cinematic walking video from the reference image. Keep the person's identity and outfit consistent. Use smooth camera movement, natural motion and cinematic lighting."
+ },
+ "birthday":{
+  title:"Birthday Poster Design",
+  category:"BIRTHDAY TEMPLATE",
+  icon:"🎂",
+  description:"Stylish birthday poster के लिए creative prompt।",
+  prompt:"Create a stylish birthday celebration poster with elegant decorations, beautiful lighting, vibrant colors and a premium modern design. Preserve the provided person's identity."
+ },
+ "vn-template":{
+  title:"Attitude Reel Editing Template",
+  category:"VN VIDEO TEMPLATE",
+  icon:"🎥",
+  description:"VN app के लिए attitude video editing template।",
+  prompt:"VN Template: Attitude Reel. Template Link: [यहाँ असली VN Template Link जोड़ा जाएगा]"
+ }
+};
+
+const params=new URLSearchParams(location.search);
+const selected=params.get("id")||"ai-photo";
+const data=templates[selected]||templates["ai-photo"];
+
+document.title=data.title+" | SATYAM EDITX";
+document.getElementById("title").innerText=data.title;
+document.getElementById("category").innerText=data.category;
+document.getElementById("preview").innerText=data.icon;
+document.getElementById("description").innerText=data.description;
+document.getElementById("prompt").innerText=data.prompt;
+
+async function copyPrompt(){
+ const text=document.getElementById("prompt").innerText;
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   const area=document.createElement("textarea");
+   area.value=text;
+   document.body.appendChild(area);
+   area.select();
+   document.execCommand("copy");
+   area.remove();
+  }
+  alert("Prompt copied successfully!");
+ }catch(e){
+  alert("Copy नहीं हो पाया। कृपया दोबारा कोशिश करें।");
+ }
+}
+</script>
+
+</body>
+</html>
